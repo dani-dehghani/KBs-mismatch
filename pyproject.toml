@@ -29,6 +29,7 @@ report = [
 [project.scripts]
 semantic-drift = "semantic_drift.cli:main"
 semantic-codebook = "semantic_drift.codebook_cli:main"
+semantic-channel = "semantic_drift.channel_cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/semantic_drift"]

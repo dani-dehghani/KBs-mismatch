@@ -1,0 +1,4 @@
+mode,samples,transmitter_accuracy,receiver_accuracy,transmitter_receiver_agreement,prediction_change_rate,erased_dimension_fraction,all_zero_message_fraction,noise_std,erasure_probability
+clean,10000,0.8536,0.8536,1.0,0.0,0.0,0.0,0.0,0.0
+gaussian,10000,0.8536,0.852,0.9981,0.0019,0.0,0.0,0.1,0.0
+erasure,10000,0.8536,0.7961,0.925,0.075,0.7002554535865784,0.0,0.0,0.7

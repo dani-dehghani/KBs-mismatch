@@ -15,7 +15,8 @@ their aligned reference state.
 | --- | --- | --- |
 | 1 | CIFAR-10 ResNet-18 classifier baseline | Complete |
 | 2 | Identical initial transmitter/receiver codebooks | Complete |
-| 3 | Abstract channel and asymmetric local updates | Planned |
+| 3a | Switchable clean/noise/erasure semantic channel | Complete |
+| 3b | Asymmetric local codebook updates | Planned |
 | 4 | Drift detection and realignment methods | Planned |
 
 No semantic drift is introduced in the current implementation. The two saved
@@ -214,6 +215,53 @@ outputs/cifar10-resnet18-pretrained-baseline/aligned_codebook/
 See [`results/aligned_codebook.md`](results/aligned_codebook.md) for the complete
 tracked experiment record.
 
+## Simulate the semantic channel
+
+The transmitter sends its selected normalized `128`-dimensional prototype as
+the semantic message. The receiver decodes the received vector by maximum
+cosine similarity against its codebook. Run all three channel states with:
+
+```bash
+uv run semantic-channel \
+  --config configs/baseline/cifar10.yaml \
+  --checkpoint outputs/cifar10-resnet18-pretrained-baseline/best.pt \
+  --codebook-dir outputs/cifar10-resnet18-pretrained-baseline/aligned_codebook \
+  --modes clean gaussian erasure \
+  --noise-std 0.1 \
+  --erasure-probability 0.7
+```
+
+The modes are independently selectable, so channel effects can be switched on
+or off without changing the implementation:
+
+```bash
+# Channel effects off
+uv run semantic-channel ... --modes clean
+
+# Additive Gaussian noise on
+uv run semantic-channel ... --modes gaussian --noise-std 0.1
+
+# Independent per-dimension erasure on
+uv run semantic-channel ... --modes erasure --erasure-probability 0.7
+```
+
+In erasure mode, every message dimension is independently set to zero with the
+specified probability. Random channel effects are reproducible through the
+experiment seed or an explicit `--seed`. Results are written to
+`outputs/cifar10-resnet18-pretrained-baseline/channel_simulation/` as JSON and
+CSV files.
+
+The recorded seed-42 test results are:
+
+| Channel | Receiver accuracy | Tx/Rx agreement |
+| --- | ---: | ---: |
+| Clean | 85.36% | 100.00% |
+| Gaussian noise (`std=0.1`) | 85.20% | 99.81% |
+| 70% dimension erasure | 79.61% | 92.50% |
+
+See [`results/channel_simulation.md`](results/channel_simulation.md) for the
+method and complete recorded metrics.
+
 ## Generate the PDF reports
 
 Run the experiments first so the report builders can read their metrics and
@@ -273,7 +321,7 @@ requests. Tests use the synthetic dataset and do not download CIFAR-10.
 
 1. CIFAR-10 classifier baseline - complete
 2. Shared initial transmitter/receiver codebooks - complete
-3. Abstract task-message channel
+3. Abstract task-message channel - complete for clean/noise/erasure modes
 4. Asymmetric transmitter and receiver updates
 5. Drift metrics and no-alignment/full-synchronization bounds
 6. Prototype, anchor/Procrustes, and adapter realignment
@@ -292,6 +340,13 @@ uv run semantic-drift --config configs/baseline/cifar10.yaml
 uv run semantic-codebook \
   --config configs/baseline/cifar10.yaml \
   --checkpoint outputs/cifar10-resnet18-pretrained-baseline/best.pt
+uv run semantic-channel \
+  --config configs/baseline/cifar10.yaml \
+  --checkpoint outputs/cifar10-resnet18-pretrained-baseline/best.pt \
+  --codebook-dir outputs/cifar10-resnet18-pretrained-baseline/aligned_codebook \
+  --modes clean gaussian erasure \
+  --noise-std 0.1 \
+  --erasure-probability 0.7
 ```
 
 در وضعیت فعلی هنوز رانش ایجاد نشده است. فاصله کسینوسی و اقلیدسی کدبوک فرستنده

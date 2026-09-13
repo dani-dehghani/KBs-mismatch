@@ -1,0 +1,51 @@
+{
+  "decoder": "cosine_similarity",
+  "device": "cpu",
+  "embedding_dim": 128,
+  "experiment_name": "cifar10-resnet18-pretrained-baseline",
+  "format_version": 1,
+  "receiver_codebook": "outputs/cifar10-resnet18-pretrained-baseline/aligned_codebook/receiver_codebook.pt",
+  "results": [
+    {
+      "all_zero_message_fraction": 0.0,
+      "erased_dimension_fraction": 0.0,
+      "erasure_probability": 0.0,
+      "mode": "clean",
+      "noise_std": 0.0,
+      "prediction_change_rate": 0.0,
+      "receiver_accuracy": 0.8536,
+      "samples": 10000,
+      "transmitter_accuracy": 0.8536,
+      "transmitter_receiver_agreement": 1.0
+    },
+    {
+      "all_zero_message_fraction": 0.0,
+      "erased_dimension_fraction": 0.0,
+      "erasure_probability": 0.0,
+      "mode": "gaussian",
+      "noise_std": 0.1,
+      "prediction_change_rate": 0.0019,
+      "receiver_accuracy": 0.852,
+      "samples": 10000,
+      "transmitter_accuracy": 0.8536,
+      "transmitter_receiver_agreement": 0.9981
+    },
+    {
+      "all_zero_message_fraction": 0.0,
+      "erased_dimension_fraction": 0.7002554535865784,
+      "erasure_probability": 0.7,
+      "mode": "erasure",
+      "noise_std": 0.0,
+      "prediction_change_rate": 0.075,
+      "receiver_accuracy": 0.7961,
+      "samples": 10000,
+      "transmitter_accuracy": 0.8536,
+      "transmitter_receiver_agreement": 0.925
+    }
+  ],
+  "seed": 42,
+  "source_checkpoint": "outputs/cifar10-resnet18-pretrained-baseline/best.pt",
+  "source_epoch": 9,
+  "split": "test",
+  "transmitter_codebook": "outputs/cifar10-resnet18-pretrained-baseline/aligned_codebook/transmitter_codebook.pt"
+}
