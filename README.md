@@ -262,6 +262,70 @@ The recorded seed-42 test results are:
 See [`results/channel_simulation.md`](results/channel_simulation.md) for the
 method and complete recorded metrics.
 
+### Revised channel report and requested figures (seed 42)
+
+- [Revised English PDF](phase3/semantic_channel_simulation.pdf)
+- [Accuracy vs erasure rate (PNG)](output/figures/channel_sweep/accuracy_vs_erasure_rate.png)
+- [Accuracy vs noise power (PNG)](output/figures/channel_sweep/accuracy_vs_noise_power.png)
+- [Vector figures (SVG)](output/figures/channel_sweep/)
+- [All 42 measured conditions (CSV)](outputs/cifar10-resnet18-pretrained-baseline/channel_sweep/metrics.csv)
+
+Every point uses **all 10,000 CIFAR-10 test images**, including completely
+erased messages. The 45,000 training images trained the head and supplied the
+prototype embeddings. The separate 5,000 validation images selected epoch 9;
+validation/test embeddings were not averaged into the prototypes. Validation
+influences the selected checkpoint, so it indirectly influences the encoder.
+The model and codebooks remain fixed during this channel experiment.
+
+For a nonzero received vector, L2 normalization is `y / ||y||_2` (with a
+`1e-12` denominator floor in the implementation). Cosine similarity is
+`sum(y_j*c_j) / (sqrt(sum(y_j^2))*sqrt(sum(c_j^2)))`. The receiver chooses the
+prototype with the highest score. Normalization preserves vector direction;
+it does not reconstruct erased components.
+
+An **exactly all-zero** received message now triggers a **uniform random
+choice among all 10 prototypes**, instead of always choosing class index 0.
+This uses a separate RNG derived from master seed 42 (fallback seed 43), with
+one candidate per test position. True labels and transmitter predictions are
+not used in that choice. At 100% erasure the observed accuracy is 9.68%; the
+expected random-guess accuracy is 10%. The earlier three reference accuracies
+above are unchanged because those runs had no all-zero messages.
+
+Noise power means **variance per dimension**, `P_n = sigma^2`, in linear units.
+Thus the earlier `noise_std=0.1` corresponds to `P_n=0.01`, not `0.1`.
+For a unit-length 128-D message, total expected noise energy is `128*P_n`,
+and SNR is `1/(128*P_n)` for positive power. The noise plot uses a labeled
+linear region from 0 to 0.0001 and a logarithmic region above 0.0001.
+
+Reproduce both sweeps (23 erasure rates, 18 noise powers, one clean reference):
+
+```bash
+uv sync --extra dev --extra report
+uv run semantic-channel \
+  --config configs/baseline/cifar10.yaml \
+  --checkpoint outputs/cifar10-resnet18-pretrained-baseline/best.pt \
+  --codebook-dir outputs/cifar10-resnet18-pretrained-baseline/aligned_codebook \
+  --sweep --seed 42 --device cpu
+uv run python scripts/plot_channel_sweep.py
+uv run python scripts/build_channel_report.py
+```
+
+`--erasure-rates` and `--noise-powers` accept custom numeric grids. Sweeps always
+evaluate both impairments separately, irrespective of `--modes`; `--modes` is
+used for single-setting evaluation. `--sweep` rejects a configured evaluation
+batch limit. Its default output directory is `channel_sweep/`, leaving the
+original `channel_simulation/` results intact. The plot/report builders expect
+the recorded full-test seed-42 grid; custom grids can be inspected in CSV/JSON.
+The saved config's `train_size`, `val_size`, and `test_size` are synthetic-data
+defaults only; actual CIFAR-10 counts are recorded under `dataset_sizes`.
+
+Each setting reuses seed-42 draws: nested masks for erasure and a common
+standard-normal noise realization scaled by `sqrt(P_n)` for noise. These are
+single-seed measurements, not estimates of variation across seeds. No
+misalignment experiment was performed: tensor equality was verified and no
+asymmetric updates were applied. Test curves characterize this fixed system;
+future method or hyperparameter selection should use validation data.
+
 ## Generate the PDF reports
 
 Run the experiments first so the report builders can read their metrics and
@@ -272,6 +336,7 @@ uv run python scripts/build_baseline_report.py
 uv run python scripts/build_baseline_explanation_fa.py
 uv run python scripts/build_aligned_codebook_report.py
 uv run python scripts/build_aligned_codebook_explanation_fa.py
+uv run python scripts/build_channel_report.py
 ```
 
 The generated files are written to `output/pdf/`. Ready-to-read copies are also
@@ -279,6 +344,7 @@ included in `phase1/` and `phase2/`:
 
 - Phase 1: English baseline report and Persian explanation
 - Phase 2: English aligned-codebook report and Persian explanation
+- Phase 3: Revised English channel report with both robustness figures
 
 ## Configuration
 

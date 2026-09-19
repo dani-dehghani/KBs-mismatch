@@ -21,6 +21,7 @@ dev = [
   "ruff>=0.6",
 ]
 report = [
+  "matplotlib>=3.9",
   "arabic-reshaper>=3.0",
   "python-bidi>=0.6",
   "reportlab>=4.4.9",

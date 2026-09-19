@@ -1,5 +1,45 @@
 # Semantic Channel Simulation
 
+## Revision 2: supervisor feedback
+
+The [revised PDF](../phase3/semantic_channel_simulation.pdf) supersedes the
+first channel report. It adds the L2-normalization and cosine formulas,
+explicit data-split roles, full-test curves, and uniform random fallback for
+zero received vectors. No misalignment experiment was performed.
+
+The new sweep uses all 10,000 test images per condition, master seed 42,
+23 erasure probabilities, 18 Gaussian noise powers, and one clean reference.
+Noise power is the per-dimension variance, not the standard deviation.
+
+| Condition | Test accuracy | Completely zero received messages |
+| --- | ---: | ---: |
+| Clean | 85.36% | 0 |
+| Erasure probability 0.70 | 79.61% | 0 |
+| Erasure probability 0.90 | 50.88% | 0 |
+| Erasure probability 0.95 | 32.96% | 35 |
+| Erasure probability 0.99 | 12.61% | 3,257 |
+| Erasure probability 1.00 | 9.68% | 10,000 |
+| Noise power 0.01 (std 0.1) | 85.20% | 0 |
+| Noise power 0.04 (std 0.2) | 75.99% | 0 |
+| Noise power 1.00 (std 1.0) | 21.71% | 0 |
+| Noise power 100.00 (std 10.0) | 11.51% | 0 |
+
+The fallback draws a uniform prototype index with a separate derived seed 43,
+without observing the true label or transmitter decision. Zero messages stay
+in the denominator. Expected chance accuracy is 10%; a finite random run need
+not equal that exactly. The revised evaluator reproduces all three original
+reference results below, because none had zero messages.
+
+New evidence: `outputs/cifar10-resnet18-pretrained-baseline/channel_sweep/`.
+Figures: `output/figures/channel_sweep/` (300-dpi PNG and vector SVG).
+The JSON records actual split sizes, all class counts, tensor hashes and
+channel/fallback RNG policies. The sweep rejects partial-test runs. The two
+figures use common random draws across parameter settings and no smoothing.
+
+Reproduction commands are in the README section "Revised channel report and
+requested figures (seed 42)". The following sections document the original
+three-point reference experiment and remain valid.
+
 ## Objective
 
 Measure how two switchable channel impairments affect semantic decoding while

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -29,8 +30,8 @@ class ChannelSpec:
     def __post_init__(self) -> None:
         if self.mode not in CHANNEL_MODES:
             raise ValueError(f"Unsupported channel mode: {self.mode}")
-        if self.noise_std < 0:
-            raise ValueError("noise_std must be non-negative.")
+        if not math.isfinite(self.noise_std) or self.noise_std < 0:
+            raise ValueError("noise_std must be finite and non-negative.")
         if not 0 <= self.erasure_probability <= 1:
             raise ValueError("erasure_probability must be in [0, 1].")
 
@@ -47,6 +48,40 @@ class ChannelEvaluation:
     all_zero_message_fraction: float
     noise_std: float
     erasure_probability: float
+    noise_power_per_dimension: float
+    receiver_correct: int
+    all_zero_messages: int
+
+
+@torch.inference_mode()
+def decode_messages(
+    received: torch.Tensor,
+    receiver_codebook: torch.Tensor,
+    *,
+    seed: int,
+) -> torch.Tensor:
+    """Cosine decode nonzero messages; uniformly guess a prototype for exact zeros.
+
+    The fallback uses its own CPU generator (master seed + 1) and one draw per
+    sample, keeping guesses stable across sweep settings for the same sample.
+    Labels and transmitter predictions are never available to this function.
+    """
+    received = received.detach().cpu()
+    receiver = receiver_codebook.detach().cpu()
+    if received.ndim != 2 or receiver.ndim != 2 or received.shape[1] != receiver.shape[1]:
+        raise ValueError("Messages and codebook must be matrices with matching dimensions.")
+    if not torch.isfinite(received).all() or not torch.isfinite(receiver).all():
+        raise ValueError("Messages and codebook must be finite.")
+    if len(receiver) == 0 or (receiver == 0).all(dim=1).any():
+        raise ValueError("Receiver codebook must contain nonzero prototypes.")
+    zero_mask = (received == 0).all(dim=1)
+    scores = F.normalize(received, p=2, dim=1) @ F.normalize(receiver, p=2, dim=1).T
+    predictions = scores.argmax(dim=1)
+    if zero_mask.any():
+        generator = torch.Generator(device="cpu").manual_seed(seed + 1)
+        guesses = torch.randint(len(receiver), (len(received),), generator=generator)
+        predictions[zero_mask] = guesses[zero_mask]
+    return predictions
 
 
 @torch.inference_mode()
@@ -117,9 +152,9 @@ def evaluate_channel(
         raise ValueError("Channel evaluation requires at least one message.")
 
     received, erased_fraction, all_zero_fraction = apply_channel(messages, spec)
-    receiver = F.normalize(receiver_codebook.detach().cpu(), p=2, dim=1)
-    normalized_received = F.normalize(received, p=2, dim=1)
-    receiver_indices = (normalized_received @ receiver.T).argmax(dim=1)
+    receiver_indices = decode_messages(received, receiver_codebook, seed=spec.seed)
+    targets = targets.detach().cpu()
+    transmitter_indices = transmitter_indices.detach().cpu()
 
     samples = len(targets)
     return ChannelEvaluation(
@@ -134,6 +169,9 @@ def evaluate_channel(
         all_zero_message_fraction=all_zero_fraction,
         noise_std=spec.noise_std if spec.mode == "gaussian" else 0.0,
         erasure_probability=spec.erasure_probability if spec.mode == "erasure" else 0.0,
+        noise_power_per_dimension=spec.noise_std**2 if spec.mode == "gaussian" else 0.0,
+        receiver_correct=int((receiver_indices == targets).sum().item()),
+        all_zero_messages=int((received == 0).all(dim=1).sum().item()),
     )
 
 
