@@ -1,0 +1,31 @@
+{
+  "alignment_states_and_budgets_identical_to_prior_run": true,
+  "clean_raw_unit_disagreements_bounded_by_1e_6_score_margin": true,
+  "clean_raw_unit_near_tie_disagreements": [
+    {
+      "condition": "tx_only_blur",
+      "count": 1,
+      "max_margin": 0.0,
+      "method": "periodic_impaired",
+      "round": 20,
+      "seed": 43,
+      "split": "validation"
+    }
+  ],
+  "direct_predictions_confusions_deltas_and_hashes_verified": true,
+  "full_test_points": 1890,
+  "historical_prototype_predictions_independently_reproduced": true,
+  "image_evaluations_replayed": 25515000,
+  "independent_helper_sha256": "dd890a4e4315f146488cc5f34a6b01ff0c60e8fd361af64086a96dd7971dc1ab",
+  "metrics_sha256": "e434d47f1b99a952ed0a90e93b3aad0cbc5509c330ce1e9b52f0db8cf2dddada",
+  "passed": true,
+  "rows_independently_replayed": 3780,
+  "source_files_unchanged": true,
+  "summary_sha256": "0c79ff6383e297b8904b43b665e875fbc0db8f1f225dd4367ef3737234873bab",
+  "test_samples_per_point": 10000,
+  "unit_payload_norms_verified": true,
+  "validation_samples_per_point": 3500,
+  "verifier_sha256": "d181c397b07acb31fd980d036d3b139da4a41637ada3ddd55f3039fefd3f8eb7",
+  "zero_source_embeddings_across_rows": 0,
+  "zero_task_messages_across_rows": 0
+}

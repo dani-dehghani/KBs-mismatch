@@ -1,0 +1,14 @@
+{
+  "html_sha256": "f5a6e5544f98055e6e52d486c43f5ae23e9cda24062f8d2c081470100b4f59b9",
+  "english_only_interface": true,
+  "browser_checks": [
+    "initial three-policy comparison",
+    "intact update selection",
+    "impaired update selection",
+    "two-noise comparison retaining policy",
+    "reset view"
+  ],
+  "browser_errors": [],
+  "source_count_checks": 62370,
+  "scope": "Representative browser control checks; all numerical points reconciled by builder. No new scientific experiments."
+}

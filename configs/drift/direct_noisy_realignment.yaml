@@ -1,0 +1,6 @@
+experiment_name: cifar10-direct-task-prototype-alignment-v1
+source_dir: outputs/cifar10-resnet18-pretrained-baseline/noisy_realignment_v1
+clean_direct_dir: outputs/cifar10-resnet18-pretrained-baseline/direct_embedding_blur_v1
+output_dir: outputs/cifar10-resnet18-pretrained-baseline/direct_noisy_realignment_v1
+payloads: [raw, unit]
+threads: 2

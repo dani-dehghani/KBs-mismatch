@@ -1,0 +1,10 @@
+{
+  "audit_sha256": "365e2639a31d41c081b482df89c34a66c516218f864723409844932721fd3b03",
+  "builder_sha256": "200290864278680724e64da1ecb70e6e265bcd42656a0675343cf0e6121974ef",
+  "figure_sha256": {
+    "accuracy_vs_round.png": "48d585a0650ac39fd64b6ca1945da4d131bb290bc3649f1f1fe1357afef5334a",
+    "no_learning_control.png": "0c0d9d1bdc83f9a902801fed5f8982d7ad829f5f0d0057f897b25ebba925fe79"
+  },
+  "pdf_sha256": "bfa62755e59cbcfea512bb7d7aaaf84bfd676baabc473f27baba3bf342c4f507",
+  "summary_sha256": "e2517b4fdbd292cc1dc7a19267d4244d577fe55aa83254f4f1226d13be5654d9"
+}

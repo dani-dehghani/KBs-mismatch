@@ -14,6 +14,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from semantic_drift.codebook import _encode
+from semantic_drift.distances import nearest_prototype
 
 CHANNEL_MODES = ("clean", "gaussian", "erasure")
 
@@ -59,13 +60,16 @@ def decode_messages(
     receiver_codebook: torch.Tensor,
     *,
     seed: int,
+    metric: str = "cosine",
 ) -> torch.Tensor:
-    """Cosine decode nonzero messages; uniformly guess a prototype for exact zeros.
+    """Decode with the selected distance; uniformly guess a class for exact zeros.
 
     The fallback uses its own CPU generator (master seed + 1) and one draw per
     sample, keeping guesses stable across sweep settings for the same sample.
     Labels and transmitter predictions are never available to this function.
     """
+    if metric != "cosine":
+        return nearest_prototype(received, receiver_codebook, metric, seed=seed)
     received = received.detach().cpu()
     receiver = receiver_codebook.detach().cpu()
     if received.ndim != 2 or receiver.ndim != 2 or received.shape[1] != receiver.shape[1]:
@@ -144,15 +148,17 @@ def evaluate_channel(
     targets: torch.Tensor,
     receiver_codebook: torch.Tensor,
     spec: ChannelSpec,
+    *,
+    metric: str = "cosine",
 ) -> ChannelEvaluation:
-    """Decode channel output with cosine similarity against the receiver codebook."""
+    """Decode channel output using a selectable receiver distance (default cosine)."""
     if not (len(messages) == len(transmitter_indices) == len(targets)):
         raise ValueError("Messages, transmitter indices, and targets must have equal lengths.")
     if len(messages) == 0:
         raise ValueError("Channel evaluation requires at least one message.")
 
     received, erased_fraction, all_zero_fraction = apply_channel(messages, spec)
-    receiver_indices = decode_messages(received, receiver_codebook, seed=spec.seed)
+    receiver_indices = decode_messages(received, receiver_codebook, seed=spec.seed, metric=metric)
     targets = targets.detach().cpu()
     transmitter_indices = transmitter_indices.detach().cpu()
 

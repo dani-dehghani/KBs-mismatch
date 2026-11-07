@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semantic channel | interactive 3D results</title>
+<style>
+:root{font-family:Arial,Tahoma,sans-serif;color:#172d46;background:#f4f6f9;font-size:14px}*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select{border:1px solid #bdc9d7;background:white;border-radius:6px;padding:8px;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f4ad39;outline-offset:2px}header{background:#18334e;color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:21px;margin:0 0 5px}header button{color:#172d46}header p{margin:0;font-size:13px;color:#dbe6ef}.head-actions{display:flex;gap:8px}main{max-width:1650px;margin:auto;padding:18px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}aside,.workspace{background:white;border:1px solid #d9e0e8;border-radius:9px}aside{padding:17px}h2{font-size:16px;margin:0 0 13px}label.field{display:block;margin:0 0 13px}label.field span{display:block;margin-bottom:6px;font-weight:600}select{width:100%}select:disabled{background:#eef2f7;color:#66768a}small,.muted{color:#546579;line-height:1.65}.control-group{border-top:1px solid #dde4ed;margin-top:15px;padding-top:15px}.buttons{display:flex;gap:8px;flex-wrap:wrap}.workspace{padding:12px 16px;min-width:0}.plot-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.plot-top h2{margin:6px 0}.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.legend label{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #d7dee8;border-radius:5px;font-size:12px;cursor:pointer}.legend input{accent-color:#18334e}.swatch{width:20px;height:4px;background:var(--trace)}#chart{width:100%;height:min(58vh,590px);min-height:410px;direction:ltr}#status{font-size:12px;min-height:20px;color:#506278}#empty{padding:30px;text-align:center;display:none}.pointbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid #dbe2eb}.pointbar select{width:auto;min-width:70px}.pointbar label{display:flex;align-items:center;gap:5px}.pointbar input{accent-color:#18334e}.table-wrap{overflow:auto;max-height:260px}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap;text-align:start}th{text-align:start;background:#eaf0f6;color:#213e59;font-weight:600}th,td{padding:9px 10px;border-bottom:1px solid #e2e7ee}tbody tr.active{background:#fff4d7}.foot{font-size:12px;line-height:1.7;color:#53647a;padding-top:10px}details{margin-top:12px;line-height:1.8}summary{cursor:pointer;font-weight:600}details p{font-size:12px;margin:8px 0}.numeric{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}#error{display:none;background:#fff0e7;padding:16px;color:#8b3316}a{color:#176b99}#selection{font-weight:600}button.primary{background:#18334e;color:white}#export-csv,#export-image{font-size:12px}#opacity{width:100%}.axis-help{font-size:12px;line-height:1.7;margin-top:10px}footer{text-align:center;font-size:11px;color:#657389;padding:0 16px 16px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}aside h2,aside .control-group,aside .axis-help{grid-column:1/-1}label.field{margin:0}header{padding:14px}h1{font-size:17px}#chart{height:480px;min-height:0}.head-actions{flex-wrap:wrap}#detail-table{font-size:11px}}
+@media print{header{color:black;background:white}aside,.head-actions,.buttons,.pointbar,details{display:none}main{display:block}#chart{height:600px}.workspace{border:0}.table-wrap{max-height:none}footer{display:none}}
+</style></head>
+<body>
+<header><div><h1 data-i18n="title"></h1><p data-i18n="subtitle"></p></div><div class="head-actions"><button id="reset" data-i18n="reset"></button></div></header>
+<main>
+<aside><h2 data-i18n="controls"></h2>
+<label class="field"><span data-i18n="compare"></span><select id="compare"></select></label>
+<label class="field"><span data-i18n="noise"></span><select id="noise"><option value="0.1">0.1 (power 0.01)</option><option value="0.01">0.01 (power 0.0001)</option></select></label>
+<label class="field"><span data-i18n="payload"></span><select id="payload"></select></label>
+<label class="field"><span data-i18n="condition"></span><select id="condition"></select></label>
+<label class="field"><span data-i18n="method"></span><select id="method" aria-describedby="method-help"></select><small id="method-help" data-i18n="methodHelp"></small></label>
+<label class="field"><span data-i18n="seed"></span><select id="seed"></select></label>
+<div class="control-group"><label class="field"><span data-i18n="mode"></span><select id="mode"></select></label><label class="field"><span data-i18n="opacity"></span><input id="opacity" type="range" min="0.1" max="1" step="0.05" value="0.4"></label><div class="buttons"><button id="camera" data-i18n="camera"></button><button id="export-image" data-i18n="png"></button><button id="export-csv" data-i18n="csv"></button></div></div>
+<div class="axis-help" data-i18n="help"></div>
+</aside>
+<section class="workspace" aria-label="Interactive 3D measured accuracy">
+<div class="plot-top"><h2 data-i18n="chartTitle"></h2><span class="muted" id="selection"></span></div>
+<div id="legend" class="legend" aria-label="Visible cases"></div><div id="error" role="alert"></div>
+<div id="chart" role="img" aria-label="Three dimensional plot of test accuracy versus learning round and erasure rate"></div><div id="empty" data-i18n="empty"></div>
+<div id="status" role="status"></div>
+<div class="pointbar"><strong data-i18n="inspect"></strong><label><span data-i18n="round"></span><select id="round"></select></label><label><span data-i18n="erasure"></span><select id="erasure"></select></label><label><input type="checkbox" id="pin"><span data-i18n="pin"></span></label></div>
+<div class="table-wrap"><table id="detail-table"><thead></thead><tbody></tbody></table></div>
+<div class="foot" data-i18n="uncertainty"></div>
+<details><summary data-i18n="protocolTitle"></summary><p data-i18n="protocol"></p><p data-i18n="coverage"></p><p data-i18n="boundary"></p><p data-i18n="powerNote"></p><p data-i18n="source"></p><p class="numeric" style="overflow-wrap:anywhere">SHA-256: __SOURCE_HASH__</p></details>
+</section></main><footer data-i18n="footer"></footer>
+<script>/*__PLOTLY__*/</script>
+<script>
+'use strict';
+const DATA = /*__DATA__*/{};
+const T = {
+en:{title:'Semantic channel explorer',subtitle:'One 3D figure for all measured CIFAR-10 conditions',reset:'Reset view',controls:'Choose conditions',compare:'Compare by',noise:'Noise standard deviation',payload:'Task message',condition:'Local learning',method:'Realignment',seed:'Accuracy display',mode:'Plot style',opacity:'Surface opacity',camera:'Reset camera',png:'Download PNG',csv:'Download selected data',chartTitle:'Test accuracy × round × erasure',help:'Drag to rotate; scroll to zoom. Hover a measured point for details; click to pin it. Round and erasure selectors provide keyboard access to the same data.',empty:'All cases are hidden. Enable a case above.',inspect:'Inspect a point',round:'Round',erasure:'Erasure',pin:'Pin point',uncertainty:'Each point: all 10,000 test images per seed. Spread is the sample SD across three seeds, not a confidence interval. Surfaces connect measured grid points only.',protocolTitle:'Definitions and evidence',protocol:'Channel: add zero-mean Gaussian noise, then erase each coordinate independently with probability p. No channel energy compensation. Alignment occurs at rounds 5, 10, 15 and 20 after local learning and before scoring. Corrected receiver books persist. Impaired updates use the same sigma and p as task messages, with independent random draws.',coverage:'3 payloads × 5 learning conditions × 3 alignment policies × 2 noise levels = 90 surfaces, each with 231 points. Rounds 0–20; erasure 0–100% in 10% steps. This page displays saved results; it does not retrain models or simulate new settings. The test set was used before; these data do not select an optimal model.',boundary:'All-zero task message: seeded uniform random class. All-zero update prototype: retain the previous receiver row. No local learning still permits a noisy task channel and codebook exchange.',powerNote:'0.1 and 0.01 are standard deviations; pre-erasure noise powers are 0.01 and 0.0001. Raw messages are not unit norm, so equal absolute noise does not imply equal SNR. Clean training still trains the model, using images without added blur.',source:'Source: channel_surface_v1/metrics.csv; counts reconcile with summary statistics and the previous independent audit. This standalone file works offline.',footer:'Semantic drift research • Interactive view of recorded results',cases:'Case',accuracy:'Accuracy (%)',spread:'Sample SD (pp)',correct:'Correct / 10,000',zeros:'All-zero messages',event:'Codebook exchange this round',yes:'Yes',no:'No',mean:'Mean of 3 seeds',single:'Seed',surface:'Surface + points',wire:'Wireframe + points',points:'Points only',loading:'Rendering…',ready:'Measured grid points; exact comparison in the table below',hidden:'Hidden',exported:'Download prepared',cmethod:'Alignment policy',cnoise:'Noise levels',ctraining:'Clean versus blurred training',cside:'Learning endpoint',cpayload:'Task payload',cnone:'Single case',off:'OFF',periodic_clean:'ON / intact updates',periodic_impaired:'ON / impaired updates',prototype:'Prototype',raw:'Direct raw',unit:'Direct unit',tx_only_clean:'Tx learns / clean training',tx_only_blur:'Tx learns / blurred training',rx_only_clean:'Rx learns / clean training',rx_only_blur:'Rx learns / blurred training',no_update:'No local learning'}
+};
+T.en.all='All three policies (compare)';
+T.en.methodHelp='Choose a policy here, or select all three to compare them.';
+const $=id=>document.getElementById(id);
+let lang='en', activeCases=[], hidden=new Set(), activeHover='', rendering=false, pending=false, lastMethod='off';
+const colors=['#146b99','#d27a11','#8b53a6','#268277','#bd4d69'];
+const initial={compare:'method',noise:'0.1',payload:'prototype',condition:'tx_only_blur',method:'off',seed:'mean',mode:'surface'};
+const homeCamera=()=>({eye:{x:1.65,y:-1.8,z:1.25}});
+const tr=k=>T[lang][k]||k;
+function optionList(id,items,value){$(id).innerHTML=items.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$(id).value=value;}
+function translate(){
+ const old={...initial};Object.keys(initial).forEach(k=>{if($(k).value)old[k]=$(k).value});
+ document.documentElement.lang=lang;document.documentElement.dir='ltr';
+ document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));
+ optionList('compare',['method','noise','training','side','payload','none'].map(x=>[x,tr('c'+x)]),old.compare);
+ optionList('payload',['prototype','raw','unit'].map(x=>[x,tr(x)]),old.payload);
+ optionList('condition',['tx_only_clean','tx_only_blur','rx_only_clean','rx_only_blur','no_update'].map(x=>[x,tr(x)]),old.condition);
+ optionList('method',['all','off','periodic_clean','periodic_impaired'].map(x=>[x,tr(x)]),old.method);
+ optionList('seed',[['mean',tr('mean')],...['42','43','44'].map(x=>[x,tr('single')+' '+x])],old.seed);
+ optionList('mode',['surface','wire','points'].map(x=>[x,tr(x)]),old.mode);
+}
+function config(){return Object.fromEntries(Object.keys(initial).map(k=>[k,$(k).value]));}
+function makeCases(){
+ const c=config(), b={payload:c.payload,condition:c.condition,method:c.method,noise:c.noise};let list;
+ if(c.compare==='method')list=['off','periodic_clean','periodic_impaired'].map(method=>({...b,method}));
+ else if(c.compare==='noise')list=['0.1','0.01'].map(noise=>({...b,noise}));
+ else if(c.compare==='payload')list=['prototype','raw','unit'].map(payload=>({...b,payload}));
+ else if(c.compare==='side'){const suffix=b.condition.endsWith('blur')?'blur':'clean';list=['tx','rx'].map(side=>({...b,condition:side+'_only_'+suffix}));list.push({...b,condition:'no_update'});}
+ else if(c.compare==='training'){const side=b.condition.startsWith('rx')?'rx':'tx';list=['clean','blur'].map(v=>({...b,condition:side+'_only_'+v}));}
+ else list=[b];
+ return list.map((v,i)=>({...v,id:[v.payload,v.condition,v.method,v.noise].join('|'),color:colors[i]}));
+}
+function label(v){return `${tr(v.payload)} · ${tr(v.condition)} · ${tr(v.method)} · σ ${v.noise}`;}
+function stats(v,r,p){const d=DATA[v.id][p*21+r], vals=d.slice(0,3).map(n=>n/100);const mean=vals.reduce((a,b)=>a+b,0)/3,sd=Math.sqrt(vals.reduce((a,b)=>a+(b-mean)**2,0)/2);const seed=$('seed').value;return {d,vals,mean,sd,value:seed==='mean'?mean:vals[Number(seed)-42]};}
+function hoverText(v,r,p){const s=stats(v,r,p),event=v.method!=='off'&&r>0&&r%5===0;
+ return `<b>${label(v)}</b><br>${tr('round')}: ${r} · ${tr('erasure')}: ${p*10}%<br>σ=${v.noise} · power=${(Number(v.noise)**2).toPrecision(1)}<br><b>${tr('accuracy')}: ${s.value.toFixed(2)}%</b><br>${tr('mean')}: ${s.mean.toFixed(2)}% · SD: ${s.sd.toFixed(2)} pp<br>42: ${s.vals[0].toFixed(2)}% (${s.d[0]}/10000)<br>43: ${s.vals[1].toFixed(2)}% (${s.d[1]}/10000)<br>44: ${s.vals[2].toFixed(2)}% (${s.d[2]}/10000)<br>${tr('zeros')} [42,43,44]: ${s.d.slice(3).join(', ')}<br>${tr('event')}: ${tr(event?'yes':'no')}`;}
+function inspect(r=Number($('round').value),p=Number($('erasure').value),id=''){
+ $('round').value=r;$('erasure').value=p;activeHover=id;
+ const headers=[tr('cases'),tr('accuracy'),tr('spread'),'42 · '+tr('correct'),'43 · '+tr('correct'),'44 · '+tr('correct'),tr('zeros')+' [42,43,44]',tr('event')];
+ $('detail-table').tHead.innerHTML='<tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>';
+ $('detail-table').tBodies[0].innerHTML=activeCases.filter(v=>!hidden.has(v.id)).map(v=>{const s=stats(v,r,p);return `<tr class="${v.id===id?'active':''}"><td><span class="swatch" style="display:inline-block;--trace:${v.color}"></span> ${label(v)}</td><td class="numeric">${s.value.toFixed(2)}%</td><td class="numeric">${s.sd.toFixed(2)}</td>${s.d.slice(0,3).map(n=>`<td class="numeric">${n.toLocaleString('en-US')} / 10,000</td>`).join('')}<td class="numeric">${s.d.slice(3).join(' / ')}</td><td>${tr(v.method!=='off'&&r>0&&r%5===0?'yes':'no')}</td></tr>`;}).join('');
+}
+function buildTraces(cases){const traces=[];const rounds=Array.from({length:21},(_,i)=>i),erasures=Array.from({length:11},(_,i)=>i*10);
+ for(const v of cases){
+  const z=erasures.map((_,p)=>rounds.map(r=>stats(v,r,p).value));
+  if($('mode').value==='surface')traces.push({type:'surface',x:rounds,y:erasures,z,colorscale:[[0,v.color],[1,v.color]],showscale:false,opacity:Number($('opacity').value),hoverinfo:'skip',showlegend:false,name:label(v),meta:{id:v.id},lighting:{ambient:.9,diffuse:.3}});
+  if($('mode').value==='wire'){
+   const x=[],y=[],zz=[];for(let p=0;p<11;p++){for(let r=0;r<21;r++){x.push(r);y.push(p*10);zz.push(z[p][r]);}x.push(null);y.push(null);zz.push(null);}for(let r=0;r<21;r++){for(let p=0;p<11;p++){x.push(r);y.push(p*10);zz.push(z[p][r]);}x.push(null);y.push(null);zz.push(null);}
+   traces.push({type:'scatter3d',mode:'lines',x,y,z:zz,line:{color:v.color,width:2},hoverinfo:'skip',showlegend:false,meta:{id:v.id}});
+  }
+  const x=[],y=[],zz=[],texts=[],custom=[];for(let p=0;p<11;p++)for(let r=0;r<21;r++){x.push(r);y.push(p*10);zz.push(z[p][r]);texts.push(hoverText(v,r,p));custom.push([v.id,r,p]);}
+  traces.push({type:'scatter3d',mode:'markers',x,y,z:zz,text:texts,customdata:custom,hovertemplate:'%{text}<extra></extra>',marker:{size:$('mode').value==='points'?4:2.8,color:v.color,opacity:1,symbol:'circle'},hoverlabel:{bgcolor:'#fff',font:{color:'#182d48',size:12},namelength:-1},showlegend:false,name:label(v),meta:{id:v.id}});
+ }return traces;}
+async function render(){if(rendering){pending=true;return;}rendering=true;$('status').textContent=tr('loading');
+ try{
+ if($('compare').value==='method')$('method').value='all';
+ else if($('method').value==='all')$('method').value=lastMethod;
+ activeCases=makeCases();const c=config();$('method').disabled=false;$('noise').disabled=c.compare==='noise';$('payload').disabled=c.compare==='payload';$('opacity').disabled=c.mode!=='surface';
+ $('legend').innerHTML=activeCases.map((v,i)=>`<label><input type="checkbox" data-case="${i}" ${hidden.has(v.id)?'':'checked'}><span class="swatch" style="--trace:${v.color}"></span>${label(v)}</label>`).join('');
+ $('legend').querySelectorAll('input').forEach(e=>e.addEventListener('change',()=>{const id=activeCases[Number(e.dataset.case)].id;e.checked?hidden.delete(id):hidden.add(id);render();}));
+ const visible=activeCases.filter(v=>!hidden.has(v.id));$('empty').style.display=visible.length?'none':'block';
+ const layout={margin:{l:0,r:0,t:30,b:0},paper_bgcolor:'#fff',font:{family:'Arial',size:12,color:'#182d48'},uirevision:'fixed-camera',scene:{xaxis:{title:'Learning round',range:[0,20],tickvals:[0,5,10,15,20],gridcolor:'#dae2eb',zeroline:false},yaxis:{title:'Erasure rate (%)',range:[0,100],tickvals:[0,20,40,60,80,100],gridcolor:'#dae2eb'},zaxis:{title:'Test accuracy (%)',range:[0,100],tickvals:[0,20,40,60,80,100],gridcolor:'#dae2eb'},aspectmode:'manual',aspectratio:{x:1.4,y:1.2,z:1},camera:homeCamera(),dragmode:'orbit'},showlegend:false};
+ await Plotly.react($('chart'),buildTraces(visible),layout,{responsive:true,displayModeBar:false,scrollZoom:true,displaylogo:false});
+ $('selection').textContent=tr(c.seed==='mean'?'mean':'single')+(c.seed==='mean'?'':' '+c.seed);$('status').textContent=tr('ready');inspect();
+ }catch(e){$('error').style.display='block';$('error').textContent='Plot error: '+e.message;console.error(e);}finally{rendering=false;if(pending){pending=false;render();}}
+}
+function download(content,name,type){const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+function csvExport(){const out=['payload,learning_condition,alignment,noise_std,noise_power,round,erasure_probability,mean_accuracy_percent,sample_sd_pp,correct_seed_42,correct_seed_43,correct_seed_44,zero_messages_42,zero_messages_43,zero_messages_44,samples_per_seed'];for(const v of activeCases.filter(x=>!hidden.has(x.id)))for(let p=0;p<11;p++)for(let r=0;r<21;r++){const s=stats(v,r,p);out.push([v.payload,v.condition,v.method,v.noise,Number(v.noise)**2,r,p/10,s.mean,s.sd,...s.d,10000].join(','));}download(out.join('\n'),'channel-selected-results.csv','text/csv;charset=utf-8');}
+translate();Object.entries(initial).forEach(([k,v])=>$(k).value=v);optionList('round',Array.from({length:21},(_,i)=>[i,i]),20);optionList('erasure',Array.from({length:11},(_,i)=>[i,`${i*10}%`]),7);
+Object.keys(initial).forEach(k=>$(k).addEventListener('change',()=>{
+ if(k==='method'){
+  if($('method').value==='all')$('compare').value='method';
+  else{lastMethod=$('method').value;if($('compare').value==='method')$('compare').value='none';}
+ }
+ hidden.clear();render();
+}));$('opacity').addEventListener('change',render);
+$('round').addEventListener('change',()=>{$('pin').checked=true;inspect();});$('erasure').addEventListener('change',()=>{$('pin').checked=true;inspect();});
+
+$('reset').addEventListener('click',()=>{lastMethod='off';Object.entries(initial).forEach(([k,v])=>$(k).value=v);$('opacity').value=.4;$('round').value=20;$('erasure').value=7;$('pin').checked=false;hidden.clear();Plotly.relayout($('chart'),{'scene.camera':homeCamera()});render();});
+$('camera').addEventListener('click',()=>Plotly.relayout($('chart'),{'scene.camera':homeCamera()}));$('export-csv').addEventListener('click',csvExport);
+$('export-image').addEventListener('click',async()=>{const saved=$('chart').layout.title;await Plotly.relayout($('chart'),{title:{text:activeCases.filter(v=>!hidden.has(v.id)).map(v=>'<span style="color:'+v.color+'">● '+label(v)+'</span>').join('<br>')+'<br>'+($('seed').value==='mean'?'Mean of seeds 42,43,44':'Seed '+$('seed').value)+' | n=10,000 test images/seed',font:{size:11},x:.5},'margin.t':80});try{await Plotly.downloadImage($('chart'),{format:'png',filename:'channel-3d-selected',width:1600,height:1050,scale:1.5});}finally{await Plotly.relayout($('chart'),{title:saved||{},'margin.t':30});}});
+render().then(()=>{
+ let down=null; $('chart').addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];}); $('chart').addEventListener('pointerup',e=>{if(down && Math.hypot(e.clientX-down[0],e.clientY-down[1])<5 && activeHover){$('pin').checked=true;}down=null;});
+ $('chart').on('plotly_hover',e=>{const p=e.points[0];if(p.customdata&&!$('pin').checked){inspect(p.customdata[1],p.customdata[2],p.customdata[0]);}});
+ $('chart').on('plotly_click',e=>{const p=e.points[0];if(p.customdata){$('pin').checked=true;inspect(p.customdata[1],p.customdata[2],p.customdata[0]);}});
+});
+window.channelExplorer={getCases:()=>activeCases.filter(v=>!hidden.has(v.id)),stats,config,inspect,render};
+</script></body></html>

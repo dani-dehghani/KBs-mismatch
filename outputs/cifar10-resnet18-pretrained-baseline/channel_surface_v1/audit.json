@@ -1,0 +1,14 @@
+{
+  "all_book_states_reconstructed": 20790,
+  "all_erasure_rows_checked": 5670,
+  "independent_math_sha256": "dd890a4e4315f146488cc5f34a6b01ff0c60e8fd361af64086a96dd7971dc1ab",
+  "metrics_sha256": "7a7948f26d15082ce9cbc69a7c078520897fcf63b4208a41ae3b0e140fc478be",
+  "passed": true,
+  "previous_anchor_rows_exact": 2835,
+  "scope": "All book states and means; stratified prediction replay, not all rows.",
+  "stratified_prediction_rows_replayed": 3240,
+  "summary_cells_checked": 20790,
+  "summary_sha256": "ab8980679b6b38aba5eb301145a7fa39a606cc6e78bff3d0a2165224ed328585",
+  "total_metric_rows": 62370,
+  "verifier_sha256": "2dfd468535a7e466f61c2552a62e5fde102770bd3538b6ef0a49d20261337240"
+}

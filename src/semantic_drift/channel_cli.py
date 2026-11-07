@@ -18,6 +18,7 @@ from semantic_drift.channel import (
 from semantic_drift.codebook import _tensor_sha256, measure_codebook_drift
 from semantic_drift.config import load_config
 from semantic_drift.data import build_dataloaders
+from semantic_drift.distances import METRICS
 from semantic_drift.models import build_model
 from semantic_drift.reproducibility import seed_everything
 from semantic_drift.training import resolve_device
@@ -38,6 +39,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Channel modes to run; use 'clean' to turn impairments off.",
     )
     parser.add_argument("--noise-std", type=float, default=0.1)
+    parser.add_argument(
+        "--receiver-metric",
+        choices=METRICS,
+        default="cosine",
+        help="Receiver decision rule; transmitter remains cosine.",
+    )
     parser.add_argument("--erasure-probability", type=float, default=0.7)
     parser.add_argument("--seed", type=int, help="Channel RNG seed; defaults to experiment seed.")
     parser.add_argument("--device", help="Override configured device (auto/cpu/cuda/mps).")
@@ -150,12 +157,15 @@ def main() -> None:
             targets,
             receiver,
             spec,
+            metric=args.receiver_metric,
         )
         for spec in specs
     ]
     output_directory = args.output_dir
     if output_directory is None:
         name = "channel_sweep" if args.sweep else "channel_simulation"
+        if args.receiver_metric != "cosine":
+            name += f"_{args.receiver_metric}"
         output_directory = Path(config.output_dir) / config.experiment_name / name
     result = save_channel_results(
         output_directory,
@@ -171,7 +181,11 @@ def main() -> None:
             "source_epoch": checkpoint.get("epoch"),
             "transmitter_codebook": str(args.codebook_dir / "transmitter_codebook.pt"),
             "receiver_codebook": str(args.codebook_dir / "receiver_codebook.pt"),
-            "decoder": "cosine_similarity",
+            "decoder": "cosine_similarity"
+            if args.receiver_metric == "cosine"
+            else args.receiver_metric,
+            "receiver_metric": args.receiver_metric,
+            "transmitter_metric": "cosine",
             "zero_message_policy": "uniform_random_prototype",
             "fallback_seed": seed + 1,
             "full_test_set": len(targets) == len(bundle.test.dataset),

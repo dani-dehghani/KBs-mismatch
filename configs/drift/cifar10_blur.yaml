@@ -1,0 +1,21 @@
+experiment_name: cifar10-independent-local-blur-v1
+baseline_config: configs/baseline/cifar10.yaml
+checkpoint: outputs/cifar10-resnet18-pretrained-baseline/best.pt
+codebook_dir: outputs/cifar10-resnet18-pretrained-baseline/aligned_codebook
+output_dir: outputs/cifar10-resnet18-pretrained-baseline/drift_no_realignment_blur_v1
+cache_dir: data/feature_cache/drift_blur_v1
+partition_seed: 31415
+seeds: [42, 43, 44]
+rounds: 20
+local_pool_per_class: 600
+probe_per_class: 100
+anchor_per_class: 50
+samples_per_class_per_round: 128
+batch_size: 128
+local_epochs: 1
+learning_rate: 0.001
+weight_decay: 0.0005
+label_smoothing: 0.1
+prototype_update_weight: 0.2
+blur_sigmas: [0.0, 0.5, 1.0, 1.5, 2.0]
+conditions: [no_update, tx_only_clean, tx_only_blur, rx_only_clean, rx_only_blur]

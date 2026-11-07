@@ -1,0 +1,6 @@
+{
+  "condition": "no_update",
+  "frozen_endpoint_unchanged_all_rounds": true,
+  "seed": 42,
+  "trajectory_sha256": "ea7f2e5934175b5fe9b864da92b764ba4f3cb87309a2adc2fa3c57f3955d64bc"
+}

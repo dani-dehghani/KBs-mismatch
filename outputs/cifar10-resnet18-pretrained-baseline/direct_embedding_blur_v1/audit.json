@@ -1,0 +1,33 @@
+{
+  "all_prediction_and_raw_message_hashes_reproduced": true,
+  "all_split_predictions_replayed": 4567500,
+  "all_split_rounds_independently_replayed": 945,
+  "baseline_test_correct": 8536,
+  "direct_decisions_use_only_tx_projection_and_rx_codebook": true,
+  "full_sample_coverage": true,
+  "independent_verifier": "scripts/verify_direct_embedding.py",
+  "independent_verifier_sha256": "cc16da6e727593e92f95fc4dcc6dfd334bcc020ba2a5ac52d5e34bb8a3d8a0ac",
+  "metric_rows_checked": 945,
+  "metrics_sha256": "17af8dec0acfcd9f3bf514e8430c710fa24e53b4f3ee8049dfcf030412685bf2",
+  "original_checkpoint_codebooks_and_source_audit_unchanged": true,
+  "paired_clean_blur_rounds_0_through_4_equal": true,
+  "paired_gain_loss_counts_and_confusion_matrices_reproduced": true,
+  "paired_historical_counts_and_predictions_reproduced": true,
+  "passed": true,
+  "probe_diagnostics_independently_reproduced": true,
+  "raw_dot_and_cosine_decisions_identical": true,
+  "source_files_unchanged_pre_post": true,
+  "split_sizes": {
+    "probe": 1000,
+    "test": 10000,
+    "validation": 3500
+  },
+  "summary_sha256": "79b643509f4b8f440305adff0300d377b05d2d8f92c54e0b51b57a7daaa0e5f2",
+  "test_predictions_replayed": 3150000,
+  "test_rounds_independently_replayed": 315,
+  "torch_threads": 4,
+  "torch_version": "2.13.0",
+  "training_evaluation_partitions_disjoint": true,
+  "zero_fallback_exercised": false,
+  "zero_messages_total_across_evaluations": 0
+}

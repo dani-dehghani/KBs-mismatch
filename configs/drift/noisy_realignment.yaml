@@ -1,0 +1,11 @@
+experiment_name: cifar10-prototype-noisy-realignment-v1
+source_config: configs/drift/cifar10_blur.yaml
+source_dir: outputs/cifar10-resnet18-pretrained-baseline/drift_no_realignment_blur_v1
+output_dir: outputs/cifar10-resnet18-pretrained-baseline/noisy_realignment_v1
+noise_enabled: true
+noise_std: 0.1
+erasure_enabled: true
+erasure_probability: 0.7
+alignment_period: 5
+methods: ["off", periodic_clean, periodic_impaired]
+threads: 2

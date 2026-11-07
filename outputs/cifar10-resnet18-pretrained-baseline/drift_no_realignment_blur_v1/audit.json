@@ -1,0 +1,23 @@
+{
+  "all_frozen_endpoint_checks_passed": true,
+  "all_test_images_per_point": true,
+  "implementation_sha256": {
+    "scripts/verify_local_drift.py": "da7beaa90f0096ceae3aa984bd48cbd6c202c3aa80956cdcf6200848f8e43f97",
+    "src/semantic_drift/drift_data.py": "0167a8243fe37134a8f85bdef112498e10e0bee9bf87f03d7d3c3b80b2f12074",
+    "src/semantic_drift/local_drift.py": "5ff90a5238d7f1d5e443acdf70725517e8d6450a9f720edf4869721e05dad8d3",
+    "src/semantic_drift/local_drift_cli.py": "57ebaa51f036e5642d578f37a430c46605c683ba8b6dcd5743a9654d70286c45"
+  },
+  "metric_rows_checked": 945,
+  "original_checkpoint_and_codebooks_unchanged": true,
+  "paired_clean_blur_rounds_0_through_4_equal": true,
+  "passed": true,
+  "split_sizes": {
+    "probe": 1000,
+    "test": 10000,
+    "validation": 3500
+  },
+  "summary_sha256": "e18d82f502d3feec5fdd9ddc03a018fcd0132b22b72d48746606c56b98e83f6a",
+  "test_predictions_replayed": 3150000,
+  "test_rounds_independently_replayed": 315,
+  "training_evaluation_partitions_disjoint": true
+}

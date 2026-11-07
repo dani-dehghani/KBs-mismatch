@@ -1,0 +1,18 @@
+{
+  "audit_sha256": "b2cabf419dc03ab658c0e1df4d27c7c2c91f3450f323e168086bc89f2d95e056",
+  "builder_sha256": "2afcf70f4311465cd89f04263e2852df22b0b94771c84f9ceda4d9d69403c001",
+  "figures": [
+    "output/figures/channel_surface/prototype_noise_0_1.png",
+    "output/figures/channel_surface/prototype_noise_0_01.png",
+    "output/figures/channel_surface/raw_noise_0_1.png",
+    "output/figures/channel_surface/raw_noise_0_01.png",
+    "output/figures/channel_surface/prototype_controls_noise_0_1.png",
+    "output/figures/channel_surface/prototype_controls_noise_0_01.png",
+    "output/figures/channel_surface/raw_controls_noise_0_1.png",
+    "output/figures/channel_surface/raw_controls_noise_0_01.png",
+    "output/figures/channel_surface/unit_direct_noise_0_1.png",
+    "output/figures/channel_surface/unit_direct_noise_0_01.png"
+  ],
+  "pdf_pages": 13,
+  "summary_sha256": "ab8980679b6b38aba5eb301145a7fa39a606cc6e78bff3d0a2165224ed328585"
+}

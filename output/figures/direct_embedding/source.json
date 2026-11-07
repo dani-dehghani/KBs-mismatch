@@ -1,0 +1,14 @@
+{
+  "audit_sha256": "4656d0698ac76dd926b296a9fba736872d0a7268d06128cc720eacf7192c5415",
+  "figure_scope": "Test rows: all 10,000 images per point, paired seeds 42/43/44, rounds 0-20. CKA uses 1,000 reserved probes.",
+  "figures": {
+    "accuracy_vs_round.png": "8e88af2ea756a29b04dffe61f87d72a58f34e5e323a9ca30a292560fed8b2010",
+    "agreement_and_representation.png": "d934f43e8e3f3cf61d31e6ec1a7bfc0675812219c5d6cbfc6169314434ed0408",
+    "paired_accuracy_change.png": "32c280095cb2250e465e403092172fc275ddcde6690a2ad295103e70ccbcadbc"
+  },
+  "report_builder_sha256": "a4d7e0a2fdb37cde33c4e0c001643fbd6dd5ee59cddb06c5c54543b60d348346",
+  "report_sha256": "ec2438f8cd0637669e2205741bd7c25771446ad958009c7ff0088d6077a267fe",
+  "summary": "outputs/cifar10-resnet18-pretrained-baseline/direct_embedding_blur_v1/summary.json",
+  "summary_sha256": "79b643509f4b8f440305adff0300d377b05d2d8f92c54e0b51b57a7daaa0e5f2",
+  "uncertainty": "Mean +/- one sample SD; paired deltas have paired SD; not confidence intervals."
+}

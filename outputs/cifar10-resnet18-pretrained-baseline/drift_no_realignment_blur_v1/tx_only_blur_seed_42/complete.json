@@ -1,0 +1,6 @@
+{
+  "condition": "tx_only_blur",
+  "frozen_endpoint_unchanged_all_rounds": true,
+  "seed": 42,
+  "trajectory_sha256": "8a0093eee3485a155012ad5a24d17fdbbfc24682e3544cf74220354490b8d25a"
+}

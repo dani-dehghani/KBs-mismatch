@@ -1,0 +1,10 @@
+{
+  "books_sha256": "64cea11c80ff04600f615e869691d5d40681a71800d9b211349a7c764f5329ca",
+  "distinct_test_images": 10000,
+  "image_evaluations": 623700000,
+  "metrics_sha256": "7a7948f26d15082ce9cbc69a7c078520897fcf63b4208a41ae3b0e140fc478be",
+  "previous_anchor_rows_exact": 2835,
+  "protocol_sha256": "b689ac0739a6dc84b652392a7584c038b5bb31de569d4741e0a05c7657f7ef46",
+  "rows": 62370,
+  "summary_sha256": "ab8980679b6b38aba5eb301145a7fa39a606cc6e78bff3d0a2165224ed328585"
+}

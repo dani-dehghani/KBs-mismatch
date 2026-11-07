@@ -1,0 +1,60 @@
+{
+  "matched_endpoints": {
+    "per_condition_winners": {
+      "clean": [
+        "cosine",
+        "euclidean"
+      ],
+      "erasure:0.7": [
+        "cosine",
+        "euclidean"
+      ],
+      "gaussian:0.01": [
+        "cosine",
+        "euclidean"
+      ]
+    },
+    "selected_metric": "cosine",
+    "tied_best": [
+      "cosine",
+      "euclidean"
+    ],
+    "validation_mean_accuracy": {
+      "chebyshev": 0.6675333333333333,
+      "correlation": 0.8440666666666666,
+      "cosine": 0.8462666666666666,
+      "euclidean": 0.8462666666666666,
+      "manhattan": 0.8074666666666667
+    }
+  },
+  "receiver_only": {
+    "per_condition_winners": {
+      "clean": [
+        "cosine",
+        "euclidean",
+        "manhattan",
+        "chebyshev",
+        "correlation"
+      ],
+      "erasure:0.7": [
+        "cosine",
+        "euclidean"
+      ],
+      "gaussian:0.01": [
+        "correlation"
+      ]
+    },
+    "selected_metric": "cosine",
+    "tied_best": [
+      "cosine",
+      "euclidean"
+    ],
+    "validation_mean_accuracy": {
+      "chebyshev": 0.7078666666666666,
+      "correlation": 0.845,
+      "cosine": 0.8462666666666666,
+      "euclidean": 0.8462666666666666,
+      "manhattan": 0.8148666666666666
+    }
+  }
+}

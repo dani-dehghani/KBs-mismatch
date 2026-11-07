@@ -5,3 +5,7 @@
 *.ckpt binary
 data/** filter=lfs diff=lfs merge=lfs -text
 outputs/**/*.pt filter=lfs diff=lfs merge=lfs -text
+# Research provenance hashes cover the exact bytes, including CSV line endings.
+outputs/** -text
+# Generated vector paths contain intentional whitespace; review rendered figures.
+output/figures/**/*.svg -diff

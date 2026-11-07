@@ -1,0 +1,286 @@
+{
+  "caveat": "Test set was used in earlier channel reports; results here are a fixed-model comparison, not a new untouched holdout.",
+  "checkpoint_sha256": "97563be17001048533e16b40d60957f03e966c3781237432e573e79a8df32b94",
+  "conditions": [
+    {
+      "erasure_probability": 0.7,
+      "mode": "clean",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.0,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.05,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.1,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.15,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.2,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.25,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.3,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.35,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.4,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.45,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.5,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.55,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.6,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.65,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.75,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.8,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.85,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.9,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.95,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.97,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.99,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 1.0,
+      "mode": "erasure",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.0,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.01,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.02,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.03162277660168379,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.05,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.07071067811865475,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.1,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.1414213562373095,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.2,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.282842712474619,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.4,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.565685424949238,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 0.8,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 1.0,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 1.4142135623730951,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 2.0,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 3.1622776601683795,
+      "seed": 42
+    },
+    {
+      "erasure_probability": 0.7,
+      "mode": "gaussian",
+      "noise_std": 10.0,
+      "seed": 42
+    }
+  ],
+  "data_split_seed": 42,
+  "dataset_sizes": {
+    "test": 10000,
+    "train": 45000,
+    "validation": 5000
+  },
+  "device": "cpu",
+  "experiments": [
+    "receiver_only",
+    "matched_endpoints"
+  ],
+  "fallback_seed": 43,
+  "metrics": [
+    "cosine",
+    "euclidean",
+    "manhattan",
+    "chebyshev",
+    "correlation"
+  ],
+  "normalization": "L2 for every metric; per-vector centering for correlation",
+  "randomness": "Common CPU draws reset to the same seed for all methods and conditions",
+  "receiver_sha256": "144bf74665c951e470b361081082e83645685a94d343b2f873047574ab3c5599",
+  "seed": 42,
+  "selection_rule": "Mean validation accuracy with equal weight on clean, gaussian power 0.01, erasure p=0.7",
+  "selection_ties": "Report all ties, select first in declared metric order",
+  "source_epoch": 9,
+  "torch_version": "2.13.0",
+  "transmitter_sha256": "144bf74665c951e470b361081082e83645685a94d343b2f873047574ab3c5599"
+}

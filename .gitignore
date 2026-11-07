@@ -12,6 +12,7 @@ htmlcov/
 tmp/
 
 # Reproducible local-only artifacts
+data/feature_cache/*
 checkpoints/
 *.pt
 *.pth
@@ -27,3 +28,25 @@ checkpoints/
 
 # Never publish macOS Finder metadata, including inside re-included directories.
 **/.DS_Store
+
+# Canonical frozen features are required for exact recorded-result replay.
+!data/feature_cache/drift_blur_v1/
+!data/feature_cache/drift_blur_v1/**
+
+# Personal Persian teaching companions stay on the author's machine.
+*explanation*_fa*
+*_fa_sources.json
+results/alignment_curve_review_2026-11-03.md
+scripts/channel_explorer.html
+output/interactive/
+output/channel_explorer_for_professor.zip
+phase6/channel_explorer_for_professor/
+phase6/channel_explorer_for_professor.zip
+
+# Personal notes and duplicate copies; canonical English reports are in output/pdf.
+phase4/next step.docx
+phase6/* (1).pdf
+
+# Local duplicate / superseded report downloads.
+phase3/distance_comparison07,10_report.pdf
+phase3/semantic_channel_2_report.pdf

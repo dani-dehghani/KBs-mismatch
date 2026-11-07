@@ -1,0 +1,6 @@
+{
+  "condition": "rx_only_clean",
+  "frozen_endpoint_unchanged_all_rounds": true,
+  "seed": 43,
+  "trajectory_sha256": "a1d1f08166b26d2dccfcec272e7ec8799c9b285f7c8751eed9763921f9bc3ba7"
+}

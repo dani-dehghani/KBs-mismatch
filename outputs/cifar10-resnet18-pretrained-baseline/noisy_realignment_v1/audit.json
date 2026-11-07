@@ -1,0 +1,17 @@
+{
+  "common_task_channel_draws_verified": true,
+  "confusions_and_paired_changes_verified": true,
+  "full_test_points": 945,
+  "image_evaluations_replayed": 12757500,
+  "metrics_sha256": "be1d223034a199b1fd83a1dc4b74677106ca0876bec86ab30b5a778d3c9a2e78",
+  "passed": true,
+  "receiver_state_persistence_verified": true,
+  "rows_independently_replayed": 1890,
+  "source_integrity_verified": true,
+  "summary_sha256": "e2517b4fdbd292cc1dc7a19267d4244d577fe55aa83254f4f1226d13be5654d9",
+  "test_samples_per_point": 10000,
+  "validation_samples_per_point": 3500,
+  "verifier_sha256": "dd890a4e4315f146488cc5f34a6b01ff0c60e8fd361af64086a96dd7971dc1ab",
+  "zero_alignment_payload_rows": 0,
+  "zero_task_messages_across_rows": 0
+}
