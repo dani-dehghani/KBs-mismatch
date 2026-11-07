@@ -1,7 +1,7 @@
 {
   "accuracy": "Each seed correct/10000 * 100; mean and sample SD from three seeds.",
   "grid_points": 20790,
-  "html_sha256": "f5a6e5544f98055e6e52d486c43f5ae23e9cda24062f8d2c081470100b4f59b9",
+  "html_sha256": "4ed4690c6e01c5fd1d2930c6a2f52aead1f034cddf5e836338a5fd3371aa5c26",
   "language": "English",
   "network_dependencies": false,
   "per_seed_counts_verified": 62370,
@@ -9,5 +9,5 @@
   "source_metrics_sha256": "7a7948f26d15082ce9cbc69a7c078520897fcf63b4208a41ae3b0e140fc478be",
   "source_summary_sha256": "ab8980679b6b38aba5eb301145a7fa39a606cc6e78bff3d0a2165224ed328585",
   "surfaces": 90,
-  "template_sha256": "2e43fb2110840a4a23d6e52704dbdf93a76ff6b199e0d9d7d1735edcf695290c"
+  "template_sha256": "553fbb654e5c4abe02f2f347c1164a85545e8fcc688395b831f2d1965247b241"
 }

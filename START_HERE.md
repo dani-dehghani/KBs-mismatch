@@ -2,13 +2,15 @@
 
 ## 1. Review the results without installing Python
 
-- [Download the English offline explorer](https://github.com/dani-dehghani/KBs-mismatch/releases/download/research-results-2026-11-07/channel_explorer_english.zip).
+- [Download the English offline explorer](https://github.com/dani-dehghani/KBs-mismatch/releases/download/research-results-2026-11-07-v2/channel_explorer_english.zip).
   Extract it and open `channel_explorer.html` in a modern browser. GitHub's
   file preview does not execute HTML. This works offline after download.
+  Open the generated file under `output/interactive_en/`; HTML files in
+  `scripts/` are source templates and are not the deliverable.
 - [Latest English 3D report](output/pdf/channel_erasure_3d_report.pdf), including
   the clean-versus-blurred training comparison table.
 - [All English reports](output/pdf/), from the baseline to direct-image messages.
-- [Release downloads](https://github.com/dani-dehghani/KBs-mismatch/releases/tag/research-results-2026-11-07)
+- [Release downloads](https://github.com/dani-dehghani/KBs-mismatch/releases/tag/research-results-2026-11-07-v2)
   provide the English report bundle, explorer and static figures/data ZIP.
 
 In the explorer, choose **Realignment → ON / intact updates** or

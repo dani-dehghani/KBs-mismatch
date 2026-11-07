@@ -10,7 +10,7 @@ channel and decoder-distance comparisons, independent local learning, direct-ima
 messages, noisy periodic realignment, and a two-noise 3D erasure/round sweep.
 
 **Start here:** [Review and reproduce the results](START_HERE.md). For a quick
-review, download the [English interactive explorer](https://github.com/dani-dehghani/KBs-mismatch/releases/download/research-results-2026-11-07/channel_explorer_english.zip)
+review, download the [English interactive explorer](https://github.com/dani-dehghani/KBs-mismatch/releases/download/research-results-2026-11-07-v2/channel_explorer_english.zip)
 and open its HTML file locally; no Python installation is required.
 
 ## Status
@@ -653,8 +653,8 @@ notes for fresh-run configuration and the portable audit command in
 ## Two-noise 3D sweep and interactive explorer
 
 [English report](output/pdf/channel_erasure_3d_report.pdf) |
-[Offline explorer ZIP](https://github.com/dani-dehghani/KBs-mismatch/releases/download/research-results-2026-11-07/channel_explorer_english.zip) |
-[Static figures and data ZIP](https://github.com/dani-dehghani/KBs-mismatch/releases/download/research-results-2026-11-07/channel_erasure_3d_figures.zip)
+[Offline explorer ZIP](https://github.com/dani-dehghani/KBs-mismatch/releases/download/research-results-2026-11-07-v2/channel_explorer_english.zip) |
+[Static figures and data ZIP](https://github.com/dani-dehghani/KBs-mismatch/releases/download/research-results-2026-11-07-v2/channel_erasure_3d_figures.zip)
 
 The fixed grid covers rounds 0–20, erasure probabilities 0, 0.1, ..., 1,
 and **Gaussian standard deviations 0.1 and 0.01** (powers 0.01 and 0.0001 before

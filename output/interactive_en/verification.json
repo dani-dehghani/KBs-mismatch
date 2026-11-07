@@ -1,5 +1,5 @@
 {
-  "html_sha256": "f5a6e5544f98055e6e52d486c43f5ae23e9cda24062f8d2c081470100b4f59b9",
+  "html_sha256": "4ed4690c6e01c5fd1d2930c6a2f52aead1f034cddf5e836338a5fd3371aa5c26",
   "english_only_interface": true,
   "browser_checks": [
     "initial three-policy comparison",
@@ -10,5 +10,7 @@
   ],
   "browser_errors": [],
   "source_count_checks": 62370,
-  "scope": "Representative browser control checks; all numerical points reconciled by builder. No new scientific experiments."
+  "scope": "Previous browser checks cover the unchanged renderer. Template guards and unchanged packed data verified separately; Firefox itself not controlled.",
+  "previous_browser_checked_html_sha256": "f5a6e5544f98055e6e52d486c43f5ae23e9cda24062f8d2c081470100b4f59b9",
+  "template_guard": "Raw source template shows a link to the generated HTML and never calls Plotly."
 }

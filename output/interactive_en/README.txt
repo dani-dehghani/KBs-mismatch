@@ -2,6 +2,8 @@ SEMANTIC CHANNEL EXPLORER — ENGLISH EDITION
 
 Extract the ZIP, then open channel_explorer.html in a modern WebGL-capable browser.
 Everything is embedded. No installation, Python, internet or server is required.
+Do not open scripts/channel_explorer_en.html: that is an unbuilt source template.
+The ready-to-use file is output/interactive_en/channel_explorer.html.
 GitHub's file preview does not execute HTML: download the ZIP before opening it.
 
 Choose a comparison, task payload, local-learning condition, noise level and
