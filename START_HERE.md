@@ -121,3 +121,13 @@ The canonical frozen-feature cache is an explicit exception because it supports
 exact recorded-result replay. The original project brief and English scientific
 reports are retained. Removing previously tracked Persian files from the current
 tree does not rewrite old Git history.
+
+## New: Experiment 2 - drift-metric comparison
+
+- [Eight-page English report](output/pdf/drift_metric_comparison_report.pdf)
+- [Results, limitations and exact reproduction commands](docs/experiment2_results.md)
+- [Prespecified metric and threshold rules](docs/experiment2_protocol.md)
+- [Standalone scientific figures](output/figures/drift_metric_comparison)
+
+The report compares ten signals on the saved clean-channel trajectories. It does
+not change earlier head/codebook training, channel results or interactive plots.

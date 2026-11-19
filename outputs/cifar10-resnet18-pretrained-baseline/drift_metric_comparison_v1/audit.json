@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "independently_replayed_rows": 1260,
+  "threshold_curve_rows": 8076,
+  "all_thresholds_selected_from_validation_only": true,
+  "historical_prototype_and_direct_accuracy_counts_match": true,
+  "summary_sha256": "e8d2fd84d0f1f5c8d5ba665deff37b8885122c69556143488b3d792601e8f344",
+  "metrics_sha256": "85d3bfaac6e85186f48c3c49c646525caf633dddfb493e550b1c4b901ae40acc",
+  "verifier_sha256": "6238ccd0c847f91fb97fa272961b3d251655a3099b9d6387006a8fe324fde48e",
+  "checks": "All source hashes, all 1260 accuracy/metric rows, all validation threshold choices, pooled/per-seed/per-condition statistics, AUROC via pairwise ranking, all delay episodes, all threshold-curve rows, CSV/JSON agreement"
+}

@@ -1,0 +1,20 @@
+{
+  "report_sha256": "a78ad05fc4663b6391dda0349b2868add5a3f1c1aa235e26184c31ac9f717737",
+  "summary_sha256": "e8d2fd84d0f1f5c8d5ba665deff37b8885122c69556143488b3d792601e8f344",
+  "audit_sha256": "9b84212699136f30c301943f1bc44234b8da781367a403165d58319cd08a00ea",
+  "builder_sha256": "ddfe8e3a4b84af663e614396778aeac756f86463080b004fd6a2be5bb353317d",
+  "figures": {
+    "all_delays_direct.png": "24a1a49af9ff58505101e04a7f311c3ddb68174a11ac43a33ef9d3f36e338390",
+    "all_delays_direct.svg": "436b2a556b7c922d6b3a6374620d7d1fb38d5512b3065ff433d336b7e49c11cb",
+    "all_delays_prototype.png": "97e1b9f662b2cc35498e071fdaeb20b2a30d931af0d16aaf012f1633b4d2d597",
+    "all_delays_prototype.svg": "892cd6ca2f401e6d1e5e385f43568c62d0237d0f71f6c2f19a4504896c8f511a",
+    "correlation_comparison.png": "e73fd72958b989f26509ea5a4d7ca7bb0a73694f623f4bbad25ed0520d34c29f",
+    "correlation_comparison.svg": "ae9362fbe67a2f1b06915d0c896d9e1d72bdd42500bef778e98c9f6c18554ced",
+    "delay_vs_threshold.png": "295d226339c83dbcc287d2352b0607588315d274c9b9ed1ed7eb37a6a45455e6",
+    "delay_vs_threshold.svg": "39db8ff06874816c995ab87d2d64bc60afc079c14b959b59dbd639ba0a846998",
+    "detection_roc.png": "70f019f90693cb6b589485d6f170d9f5972a22f7e7fdb4afee2d38feb8095a54",
+    "detection_roc.svg": "339c09891972ce9dcbd1afdc9ea7c54201c883533ab741637f6d464ae80eef17",
+    "signal_vs_round.png": "7914d82ed8d953293a614d51496cd1c2f163d8911c3ce1ea4f20b283eadbbe44",
+    "signal_vs_round.svg": "30850be782b618e35bf1597046d75a95aecca99b4c456bff89f565c0f07e8c31"
+  }
+}

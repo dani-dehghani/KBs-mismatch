@@ -1,0 +1,17 @@
+{
+  "experiment": "experiment2-drift-metrics-v1",
+  "source_dir": "outputs/cifar10-resnet18-pretrained-baseline/drift_no_realignment_blur_v1",
+  "source_config": "configs/drift/cifar10_blur.yaml",
+  "output_dir": "outputs/cifar10-resnet18-pretrained-baseline/drift_metric_comparison_v1",
+  "payloads": ["prototype", "direct"],
+  "primary_payload": "prototype",
+  "degradation_pp": 5.0,
+  "validation_max_false_alarm_rate": 0.05,
+  "softmax_temperature": 1.0,
+  "histogram_pseudocount": 1.0,
+  "seeds": [42, 43, 44],
+  "rounds": 20,
+  "channel_noise_std": 0.0,
+  "channel_erasure_probability": 0.0,
+  "realignment": false
+}

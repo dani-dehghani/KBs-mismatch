@@ -31,19 +31,24 @@
       "sha256": "ec0f647a8f34ae4e83bf3c05a1ddad150d24336cc13505767bdf07171788b6a0"
     },
     {
-      "bytes": 36882,
+      "bytes": 38014,
       "path": "README.md",
-      "sha256": "61ed276f6f0eecdfe5dcd6096797ad3dc15a09bf7799d901fa2825a937fe31c0"
+      "sha256": "7c5c0477bf89045f57b2f68c8e5124dbc6cfdebed68e8aff8351f703b023cf5b"
     },
     {
-      "bytes": 6167,
+      "bytes": 6690,
       "path": "START_HERE.md",
-      "sha256": "6d25a8a7406a6b2db4155774cded251316cc5bfce30cc1d20adfd8a9226e1be0"
+      "sha256": "ddef7ebbeb89e76ac4151356da2aded53b8f86ee8f744e59a5ea771c3e9a1c54"
     },
     {
       "bytes": 475,
       "path": "configs/baseline/cifar10.yaml",
       "sha256": "403f8a52e7cf790b28572be97b0adb48843325051ce3353b5a83d2896cbb3b16"
+    },
+    {
+      "bytes": 623,
+      "path": "configs/detection/experiment2_v1.json",
+      "sha256": "a47df9171d4d4de0c370e9a952774d7718f966e047dbcdc02285535b9bff0bb5"
     },
     {
       "bytes": 768,
@@ -151,6 +156,16 @@
       "sha256": "4ca63dc791732e8ba0da26d7fe49b5fac885d34881f146e310ec20aac1789789"
     },
     {
+      "bytes": 6345,
+      "path": "docs/experiment2_protocol.md",
+      "sha256": "f55f4deeb6651dbb893c6645f0de4a55c0213c848ea3abfe623c7c8cb64cd178"
+    },
+    {
+      "bytes": 4653,
+      "path": "docs/experiment2_results.md",
+      "sha256": "e1e570c0cb190ae859652f2367cfa8d4d6492ee52c471f7542efd41e9737921c"
+    },
+    {
       "bytes": 11239377,
       "path": "output/channel_erasure_3d_figures.zip",
       "sha256": "e47f8baeca624be4a9098ce1b097449840981953056af066fa3af6e451e3def8"
@@ -159,6 +174,11 @@
       "bytes": 1455124,
       "path": "output/channel_explorer_english.zip",
       "sha256": "7403b43aa8977433fab69dc05ee84a4e82c0dd6b56f14e5b5f0235aeb79ff98a"
+    },
+    {
+      "bytes": 3651530,
+      "path": "output/experiment2_english.zip",
+      "sha256": "cd82ef3f3ae43e46515b77c2a24938a78330beea9952f2273e1f09b7fd2f25a7"
     },
     {
       "bytes": 1101759,
@@ -301,6 +321,71 @@
       "sha256": "de2f68ce324a8185edb3117aff82150cf809c875d3db13e5a4d602654d369405"
     },
     {
+      "bytes": 494966,
+      "path": "output/figures/drift_metric_comparison/all_delays_direct.png",
+      "sha256": "24a1a49af9ff58505101e04a7f311c3ddb68174a11ac43a33ef9d3f36e338390"
+    },
+    {
+      "bytes": 213685,
+      "path": "output/figures/drift_metric_comparison/all_delays_direct.svg",
+      "sha256": "436b2a556b7c922d6b3a6374620d7d1fb38d5512b3065ff433d336b7e49c11cb"
+    },
+    {
+      "bytes": 506425,
+      "path": "output/figures/drift_metric_comparison/all_delays_prototype.png",
+      "sha256": "97e1b9f662b2cc35498e071fdaeb20b2a30d931af0d16aaf012f1633b4d2d597"
+    },
+    {
+      "bytes": 220232,
+      "path": "output/figures/drift_metric_comparison/all_delays_prototype.svg",
+      "sha256": "892cd6ca2f401e6d1e5e385f43568c62d0237d0f71f6c2f19a4504896c8f511a"
+    },
+    {
+      "bytes": 101946,
+      "path": "output/figures/drift_metric_comparison/correlation_comparison.png",
+      "sha256": "e73fd72958b989f26509ea5a4d7ca7bb0a73694f623f4bbad25ed0520d34c29f"
+    },
+    {
+      "bytes": 72657,
+      "path": "output/figures/drift_metric_comparison/correlation_comparison.svg",
+      "sha256": "ae9362fbe67a2f1b06915d0c896d9e1d72bdd42500bef778e98c9f6c18554ced"
+    },
+    {
+      "bytes": 305023,
+      "path": "output/figures/drift_metric_comparison/delay_vs_threshold.png",
+      "sha256": "295d226339c83dbcc287d2352b0607588315d274c9b9ed1ed7eb37a6a45455e6"
+    },
+    {
+      "bytes": 138962,
+      "path": "output/figures/drift_metric_comparison/delay_vs_threshold.svg",
+      "sha256": "39db8ff06874816c995ab87d2d64bc60afc079c14b959b59dbd639ba0a846998"
+    },
+    {
+      "bytes": 311005,
+      "path": "output/figures/drift_metric_comparison/detection_roc.png",
+      "sha256": "70f019f90693cb6b589485d6f170d9f5972a22f7e7fdb4afee2d38feb8095a54"
+    },
+    {
+      "bytes": 149720,
+      "path": "output/figures/drift_metric_comparison/detection_roc.svg",
+      "sha256": "339c09891972ce9dcbd1afdc9ea7c54201c883533ab741637f6d464ae80eef17"
+    },
+    {
+      "bytes": 1541,
+      "path": "output/figures/drift_metric_comparison/report_provenance.json",
+      "sha256": "ffeab6588c646bdafa6ef8de0104a1e6f6e70a3770ab49974f6c1304b44376d3"
+    },
+    {
+      "bytes": 381061,
+      "path": "output/figures/drift_metric_comparison/signal_vs_round.png",
+      "sha256": "7914d82ed8d953293a614d51496cd1c2f163d8911c3ce1ea4f20b283eadbbe44"
+    },
+    {
+      "bytes": 153287,
+      "path": "output/figures/drift_metric_comparison/signal_vs_round.svg",
+      "sha256": "30850be782b618e35bf1597046d75a95aecca99b4c456bff89f565c0f07e8c31"
+    },
+    {
       "bytes": 197143,
       "path": "output/figures/local_drift/accuracy_vs_round.png",
       "sha256": "0efde47769d81a5198a9ca65dfc0106adf1dfc356f281d755075c404e0e5ae76"
@@ -404,6 +489,11 @@
       "bytes": 793950,
       "path": "output/pdf/distance_comparison_report.pdf",
       "sha256": "ee9d1c26969b0dde817c75b00f79b521293fef20d71d4ce97dd90b851c5fe482"
+    },
+    {
+      "bytes": 1334571,
+      "path": "output/pdf/drift_metric_comparison_report.pdf",
+      "sha256": "a78ad05fc4663b6391dda0349b2868add5a3f1c1aa235e26184c31ac9f717737"
     },
     {
       "bytes": 716788,
@@ -649,6 +739,46 @@
       "bytes": 1233,
       "path": "outputs/cifar10-resnet18-pretrained-baseline/distance_comparison/validation_selection.json",
       "sha256": "c2e755f7e9cae399de9f6aeb81d6e48d9b31a6efcc02a87cbaa538079efb4bd8"
+    },
+    {
+      "bytes": 712,
+      "path": "outputs/cifar10-resnet18-pretrained-baseline/drift_metric_comparison_v1/audit.json",
+      "sha256": "9b84212699136f30c301943f1bc44234b8da781367a403165d58319cd08a00ea"
+    },
+    {
+      "bytes": 458024,
+      "path": "outputs/cifar10-resnet18-pretrained-baseline/drift_metric_comparison_v1/metrics.csv",
+      "sha256": "7f900f5085277a3f075af5cf7a8f7346d496f26b64cd62d47f28799c14f3112e"
+    },
+    {
+      "bytes": 1208633,
+      "path": "outputs/cifar10-resnet18-pretrained-baseline/drift_metric_comparison_v1/metrics.json",
+      "sha256": "85d3bfaac6e85186f48c3c49c646525caf633dddfb493e550b1c4b901ae40acc"
+    },
+    {
+      "bytes": 7588,
+      "path": "outputs/cifar10-resnet18-pretrained-baseline/drift_metric_comparison_v1/protocol.json",
+      "sha256": "4d8833cec768f9d6f145df7494aea57bd8c8422cc6fb76dfe6c57fe66b1330bb"
+    },
+    {
+      "bytes": 342188,
+      "path": "outputs/cifar10-resnet18-pretrained-baseline/drift_metric_comparison_v1/summary.json",
+      "sha256": "e8d2fd84d0f1f5c8d5ba665deff37b8885122c69556143488b3d792601e8f344"
+    },
+    {
+      "bytes": 871941,
+      "path": "outputs/cifar10-resnet18-pretrained-baseline/drift_metric_comparison_v1/threshold_curves.csv",
+      "sha256": "087fd9738f08f9a1833a561d4b91c873e5dd90afdc466ebd9357699ebce73331"
+    },
+    {
+      "bytes": 613201,
+      "path": "outputs/cifar10-resnet18-pretrained-baseline/drift_metric_comparison_v1/validation_metrics.json",
+      "sha256": "970e949c10f9bf39c0a959c4a34c4946daedde283d148fcc3edcaadb353bc214"
+    },
+    {
+      "bytes": 193903,
+      "path": "outputs/cifar10-resnet18-pretrained-baseline/drift_metric_comparison_v1/validation_selection.json",
+      "sha256": "60564bbe77dc9f646309b4f1f75d86e8628e5263d36285635a26ae6132adb58f"
     },
     {
       "bytes": 1019,
@@ -1231,6 +1361,11 @@
       "sha256": "4e6c7e995330aa442180b065b58f2cef0906df09db0db3cfae2f0ee75a12eb9a"
     },
     {
+      "bytes": 30949,
+      "path": "scripts/build_drift_metric_report.py",
+      "sha256": "ddfe8e3a4b84af663e614396778aeac756f86463080b004fd6a2be5bb353317d"
+    },
+    {
       "bytes": 23046,
       "path": "scripts/build_drift_report.py",
       "sha256": "367dc1e5426e5a0f7bf2096e857846a9bbc25ee62ddf3a61e9675fa13e8f0a02"
@@ -1274,6 +1409,11 @@
       "bytes": 1224,
       "path": "scripts/verify_download.py",
       "sha256": "e78e5ede8df01681054801dddc2cdb2211c061f57a06e6fb533b94362e0b2fab"
+    },
+    {
+      "bytes": 17095,
+      "path": "scripts/verify_drift_metrics.py",
+      "sha256": "6238ccd0c847f91fb97fa272961b3d251655a3099b9d6387006a8fe324fde48e"
     },
     {
       "bytes": 7582,
@@ -1371,6 +1511,16 @@
       "sha256": "0167a8243fe37134a8f85bdef112498e10e0bee9bf87f03d7d3c3b80b2f12074"
     },
     {
+      "bytes": 13730,
+      "path": "src/semantic_drift/drift_metric_cli.py",
+      "sha256": "160c83419e697c3bc9576993f202c3b300d32c342d9b6242a4ebcdb2169726af"
+    },
+    {
+      "bytes": 6940,
+      "path": "src/semantic_drift/drift_metrics.py",
+      "sha256": "915331374545bc9be71abc71e36eb4b7c7dd986da4815c17a3fe14958e5078d2"
+    },
+    {
       "bytes": 7727,
       "path": "src/semantic_drift/local_drift.py",
       "sha256": "5ff90a5238d7f1d5e443acdf70725517e8d6450a9f720edf4869721e05dad8d3"
@@ -1441,6 +1591,11 @@
       "sha256": "27ebd56d11ff87173c03178710b4f298fe403f6b1fbdcf564ad5193fb0dcf8ee"
     },
     {
+      "bytes": 3709,
+      "path": "tests/test_drift_metrics.py",
+      "sha256": "cd78e20d62ee895fddedc0d0e68469e1367fac2c5471f7a5264017fbff7c8117"
+    },
+    {
       "bytes": 7879,
       "path": "tests/test_local_drift.py",
       "sha256": "33c844da8a438934adf2b262e8b8d256b557881aa57e55b9da926b27143bf907"
@@ -1481,6 +1636,6 @@
       "sha256": "65e3387da167b57abc7e8b13e5cbc8e6d051a280f369c1ebb7236b821dd3e758"
     }
   ],
-  "release": "research-results-2026-11-07-v2",
+  "release": "experiment2-drift-metrics-2026-11-19",
   "version": 1
 }

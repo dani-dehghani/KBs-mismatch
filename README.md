@@ -7,7 +7,8 @@ The project studies what happens when a transmitter and receiver start with the
 same semantic codebook but later learn from different local data streams. The
 repository includes the clean image-classification baseline, aligned codebooks,
 channel and decoder-distance comparisons, independent local learning, direct-image
-messages, noisy periodic realignment, and a two-noise 3D erasure/round sweep.
+messages, noisy periodic realignment, a two-noise 3D erasure/round sweep, and
+a validation-calibrated drift-metric/detector comparison.
 
 **Start here:** [Review and reproduce the results](START_HERE.md). For a quick
 review, download the [English interactive explorer](https://github.com/dani-dehghani/KBs-mismatch/releases/download/research-results-2026-11-07-v2/channel_explorer_english.zip)
@@ -26,11 +27,29 @@ and open its HTML file locally; no Python installation is required.
 | 3c | Combined noise/erasure with periodic receiver-codebook realignment | Complete |
 | 3c ablation | Direct image messages with the same channel and alignment | Complete |
 | 3d | Two-noise erasure/round sweep and offline interactive explorer | Complete |
-| 4 | Online drift detection and additional budget-aware realignment methods | Planned |
+| Experiment 2 | Ten drift signals, validation-frozen thresholds, ROC and detection delay | Complete for the clean-channel recorded trajectories |
+| 4 | Event-triggered correction and additional budget-aware realignment methods | Planned |
 
 The original aligned codebooks still have independent storage and exactly equal
 values. The new local-learning experiments keep those source files unchanged
 and save diverging copies in a separate experiment directory.
+
+## Experiment 2: drift-metric comparison
+
+[Read the English report](output/pdf/drift_metric_comparison_report.pdf) or
+[open the results and reproduction guide](docs/experiment2_results.md).
+Six cross-endpoint diagnostics and four receiver-observable signals are evaluated
+on the saved local-learning trajectories, with prototype and direct task messages.
+Thresholds are selected on validation; every test point uses all 10,000 images.
+The class-usage KL alarm detects all declared 5-percentage-point degradation rounds
+in this run, with 0/264 and 3/265 false alarms for prototype and direct messages,
+respectively. There are only three positive trajectories per path; this is a
+bounded retrospective result, not a general-purpose online detector.
+
+```bash
+uv run python scripts/verify_drift_metrics.py
+uv run python scripts/build_drift_metric_report.py
+```
 
 ## Main results
 
@@ -766,7 +785,7 @@ requests. Tests use the synthetic dataset and do not download CIFAR-10.
 2. Shared initial transmitter/receiver codebooks - complete
 3. Abstract task-message channel - complete for clean/noise/erasure modes
 4. Asymmetric transmitter and receiver updates - complete
-5. Drift metrics and no-alignment/full-synchronization bounds
+5. Drift-metric/threshold comparison - complete for recorded clean-channel trajectories; full-synchronization bounds - planned
 6. Periodic full-prototype exchange - complete; anchor/Procrustes and adapter methods - planned
 7. Receiver-side detection and cost-aware triggering
 8. Three-seed channel/realignment sweeps and interactive plotting - complete
